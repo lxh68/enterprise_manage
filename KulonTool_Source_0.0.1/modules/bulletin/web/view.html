@@ -1,0 +1,62 @@
+<main class="shell">
+  <header class="page-header">
+    <div>
+      <div class="eyebrow">成交喜报工作台 / DEAL BULLETIN</div>
+      <h1>每一次成交都是对自己的认可和鼓励！！！ <span class="title-tag">喜报</span></h1>
+      <p>本地合成 · {{ selectedTemplate.width }} × {{ selectedTemplate.height }} PNG</p>
+    </div>
+  </header>
+  <div class="workspace">
+    <section class="panel editor">
+      <h2>成交信息</h2>
+      <fieldset :disabled="saving">
+        <div class="field"><label>喜报模板</label><span>签单分享版</span></div>
+        <div class="field"><label for="avatar-file">业务员头像 <b>*</b></label><input id="avatar-file" type="file"
+            accept=".jpg,.jpeg,.png,image/png,image/jpeg" @change="chooseAvatar"><small>支持 JPG、JPEG、PNG，最大 10
+            MB；可随时更换</small>
+          <div v-if="form.avatar" class="crop-editor"><canvas ref="cropCanvas" width="240" height="240"
+              @pointerdown="cropDown" @pointermove="cropMove" @pointerup="cropUp" @pointercancel="cropUp"
+              aria-label="拖动调整头像位置"></canvas>
+            <label for="zoom">头像缩放</label><input id="zoom" type="range" min="1" max="4" step="0.01"
+              v-model.number="form.crop.zoom">
+            <label for="position-x">水平位置</label><input id="position-x" type="range" min="-1" max="1" step="0.01"
+              v-model.number="form.crop.x">
+            <label for="position-y">垂直位置</label><input id="position-y" type="range" min="-1" max="1" step="0.01"
+              v-model.number="form.crop.y">
+            <button type="button" class="secondary" @click="centerAvatar">居中填充</button><small>可拖动照片，也可使用滑块调整</small>
+          </div>
+        </div>
+        <div class="field"><label for="name">业务员姓名 <b>*</b></label><input id="name" v-model="form.name" maxlength="50"
+            placeholder="例如：张三" autocomplete="off"></div>
+        <div class="field"><label for="country">成交国家 <b>*</b></label><input id="country" v-model="form.country"
+            maxlength="80" placeholder="例如：德国"></div>
+        <div class="field"><label for="customer">客户名称 <b>*</b></label><input id="customer" v-model="form.customer"
+            maxlength="140" placeholder="例如：ABC Automation GmbH"></div>
+        <div class="field"><label for="amount">成交金额 <b>*</b></label><input id="amount" v-model="form.amount"
+            @blur="formatAmount" type="text" inputmode="decimal" placeholder="85,000.00"></div>
+        <div class="field"><label for="currency">货币单位 <b>*</b></label><select id="currency" v-model="form.currency">
+            <option v-for="code in currencies" :key="code" :value="code">{{ code }} ({{ symbols[code] }})</option>
+          </select></div>
+        <div class="field"><label for="order-share">签单分享</label><textarea
+            id="order-share" v-model="form.share" rows="6" maxlength="1200"
+            placeholder="分享客户跟进、需求沟通或成交经验，支持换行"></textarea><small>文字将自动换行并适配字号；内容过多时请适当精简。</small></div>
+        <div class="actions"><button class="secondary" type="button" @click="reset">重置</button><button class="primary"
+            type="button" :disabled="!canSave || working" @click="save">{{ saving ? '保存中…' : '下载喜报' }}</button></div>
+      </fieldset>
+      <p class="privacy-note">头像和成交信息仅在本机处理，无需联网。</p>
+      <p role="status" :class="['status',{error:hasError}]">{{ status }}</p>
+    </section>
+    <section class="panel preview-panel">
+      <div class="preview-heading">
+        <h2>实时预览</h2><span>{{ working ? '正在更新…' : '与导出一致' }}</span><label for="preview-scale">查看缩放</label><select
+          id="preview-scale" v-model.number="previewScale">
+          <option :value="100">适应窗口</option>
+          <option :value="80">80%</option>
+          <option :value="60">60%</option>
+        </select>
+      </div>
+      <div class="poster-stage"><img v-if="poster" :src="poster"
+          :style="{maxWidth:previewScale+'%',maxHeight:previewScale+'%'}" alt="喜报预览"><span v-else>正在加载固定模板…</span></div>
+    </section>
+  </div>
+</main>

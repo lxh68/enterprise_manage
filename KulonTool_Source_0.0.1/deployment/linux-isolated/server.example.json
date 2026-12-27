@@ -1,0 +1,5 @@
+{
+  "mode": "isolated-test",
+  "root": "/var/lib/kulontool-isolated",
+  "port": 8765
+}

@@ -1,0 +1,4 @@
+# Generated inventory of the approved JS snapshot, not employee authorization.
+TEMPLATE_IDS = frozenset(('classic-brand', 'rainproof-power', 'inverter-power', 'knx-power', 'security-power', 'led-signage-power', 'grow-light-power', 'display-power', 'pcb-power', 'indoor-led-power', 'high-bay-power', 'outdoor-led-power', 'enclosed-power', 'charger-power', 'adaptor-power', 'din-rail-power', 'medical-power'))
+SIGNATURE_KEYS = frozenset(('Brown', 'Beatty', 'Amanda', 'Andrew', 'Carla', 'Charles', 'Chloe', 'Rick', 'Monica', 'Eric', 'Alice', 'Helen'))
+SIGNATURE_EMAILS = {'Brown': 'Brown@kulon.com', 'Beatty': 'Beatty@kulon.com', 'Amanda': 'Amanda@kulon.com', 'Andrew': 'Andrew@kulon.com', 'Carla': 'Carla@kulon.com', 'Charles': 'Charles@kulon.com', 'Chloe': 'Chloe@kulon.com', 'Rick': 'Rick@kulon.com', 'Monica': 'Monica@kulon.com', 'Eric': 'Eric@kulon.com', 'Alice': 'Alice@kulon.com', 'Helen': 'Helen@kulon.com'}

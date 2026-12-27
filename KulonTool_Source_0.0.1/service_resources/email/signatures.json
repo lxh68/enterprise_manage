@@ -1,0 +1,53 @@
+{
+  "contract_version": "signature-bindings-v1",
+  "mappings": {
+    "brown": {
+      "compiler_key": "Brown",
+      "verified_email": "Brown@kulon.com"
+    },
+    "beatty": {
+      "compiler_key": "Beatty",
+      "verified_email": "Beatty@kulon.com"
+    },
+    "amanda": {
+      "compiler_key": "Amanda",
+      "verified_email": "Amanda@kulon.com"
+    },
+    "andrew": {
+      "compiler_key": "Andrew",
+      "verified_email": "Andrew@kulon.com"
+    },
+    "carla": {
+      "compiler_key": "Carla",
+      "verified_email": "Carla@kulon.com"
+    },
+    "charles": {
+      "compiler_key": "Charles",
+      "verified_email": "Charles@kulon.com"
+    },
+    "chloe": {
+      "compiler_key": "Chloe",
+      "verified_email": "Chloe@kulon.com"
+    },
+    "rick": {
+      "compiler_key": "Rick",
+      "verified_email": "Rick@kulon.com"
+    },
+    "monica": {
+      "compiler_key": "Monica",
+      "verified_email": "Monica@kulon.com"
+    },
+    "eric": {
+      "compiler_key": "Eric",
+      "verified_email": "Eric@kulon.com"
+    },
+    "alice": {
+      "compiler_key": "Alice",
+      "verified_email": "Alice@kulon.com"
+    },
+    "helen": {
+      "compiler_key": "Helen",
+      "verified_email": "Helen@kulon.com"
+    }
+  }
+}

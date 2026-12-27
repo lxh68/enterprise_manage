@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KULON 通用营销邮件生成器</title>
+  <link rel="stylesheet" href="./editor.css">
+</head>
+
+<body>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">KULON SALES EMAIL BUILDER</p>
+      <h1>通用营销邮件生成器</h1>
+      <p>业务员自定义客户信息、邮件话术和推荐产品，页面自动生成统一风格的 HTML 图文邮件。</p>
+    </div>
+    <div id="environment-banner" role="status">正在连接邮件模块…</div>
+  </header>
+
+  <main class="builder-layout">
+    <section class="editor-panel" aria-label="邮件编辑区">
+      <div class="template-picker">
+        <label for="template-select">内置模板</label>
+        <div class="template-picker-controls">
+          <select id="template-select"></select>
+          <button id="restore-template" type="button">重置模板内容</button>
+        </div>
+        <p id="template-description"></p>
+        <p id="template-status" role="status" aria-live="polite">切换模板会保留各模板在本次打开期间的编辑内容，客户信息和业务员签名共用。</p>
+        <button id="compatibility-mode" class="compatibility-toggle" type="button" aria-pressed="false">开启邮箱兼容模式</button>
+        <p>默认使用原背景版。需要减少邮箱粘贴丢背景的问题时，可点击按钮开启兼容模式；再次点击恢复原背景版。</p>
+      </div>
+      <div class="section-title">
+        <span>01</span>
+        <h2>客户与邮件内容</h2>
+      </div>
+
+      <div class="form-grid">
+        <label>客户公司名
+          <input id="company-name" type="text" value="Newlord Nigeria Ltd" placeholder="例如 Newlord Nigeria Ltd">
+        </label>
+        <label>联系人称呼
+          <input id="contact-name" type="text" value="Mr. Daryanani" placeholder="例如 Mr. Daryanani">
+        </label>
+        <label id="market-field">客户国家/市场
+          <input id="market-name" type="text" value="Nigeria" placeholder="例如 Nigeria">
+        </label>
+        <label id="previous-count-field">已营销次数
+          <input id="previous-count" type="number" min="0" max="20" value="2" placeholder="0">
+        </label>
+      </div>
+
+      <label>业务员签名
+        <select id="salesperson-select"></select>
+      </label>
+
+      <label>头图说明（标题下方，可自定义）
+        <textarea id="hero-description" rows="3" placeholder="输入标题下方的说明文字，预览会实时更新"></textarea>
+        <span style="font-size:11px;font-weight:normal;line-height:17px;">对应预览中绿色标题下方的说明文字，可直接修改或清空。</span>
+      </label>
+
+
+      <div class="field-with-ai">
+        <div class="field-label-row">
+          <label for="email-subject-input">邮件主题</label>
+
+        </div>
+        <input id="email-subject-input" type="text"
+          value="A focused MEAN WELL 48V shortlist for Newlord's UPS & telecom DC projects" placeholder="请输入邮件主题">
+      </div>
+
+      <div class="form-grid">
+        <div class="field-with-ai">
+          <div class="field-label-row">
+            <label for="hero-title">头图主标题</label>
+
+          </div>
+          <input id="hero-title" type="text" value="MEAN WELL 48V power options"
+            placeholder="例如 MEAN WELL 48V power options">
+        </div>
+        <div class="field-with-ai">
+          <div class="field-label-row">
+            <label for="hero-highlight">绿色强调标题</label>
+
+          </div>
+          <input id="hero-highlight" type="text" value="for UPS & telecom DC projects"
+            placeholder="例如 for UPS & telecom DC projects">
+        </div>
+        <label>跟进目的
+          <input id="next-step" type="text" value="Model shortlist" placeholder="例如 Model shortlist（留空不显示）">
+        </label>
+        <label>CTA 按钮文字
+          <input id="cta-label" type="text" value="Request model shortlist"
+            placeholder="例如 Request model shortlist（留空不显示按钮）">
+        </label>
+      </div>
+
+      <div class="field-with-ai">
+        <div class="field-label-row">
+          <label for="intro-copy">邮件正文</label>
+
+        </div>
+        <textarea id="intro-copy" rows="8"
+          placeholder="建议用 2–3 段说明客户业务、合作切入点和一个沟通问题。">Following my previous two notes about MEAN WELL, it seems this topic may be relevant to your team's UPS, telecom DC power and power-quality projects. So instead of sending a broad company introduction again, I prepared a more focused starting point for Newlord.
+
+We understand Newlord supports customers in Nigeria with UPS systems, telecom DC power systems, AVR, solar hybrid power and related power-protection solutions. MEAN WELL can be positioned as a complementary line for the smaller but frequent power supply requirements inside these projects.</textarea>
+      </div>
+
+      <label>场景卡片（每行：标题 | 说明，删空则不显示卡片模块）
+        <textarea id="application-cards" rows="5" placeholder="每行一个卡片：标题 | 说明（清空则不显示场景卡片）">Telecom cabinets | 48V DC bus, monitoring and retrofit loads for site cabinets.
+UPS support | Cabinet power and service spares for maintenance teams.
+Stock planning | Fast-moving SKUs for repeat enquiries and urgent quotations.</textarea>
+      </label>
+
+      <div class="field-with-ai">
+        <div class="field-label-row">
+          <label for="fit-copy">为什么适合客户（删空则不显示此模块）</label>
+
+        </div>
+        <textarea id="fit-copy" rows="4"
+          placeholder="说明为什么方案适合客户（清空则不显示此模块）">MEAN WELL does not need to replace your existing UPS or telecom brands. It can help your team cover repeat auxiliary power requirements, local service spares, panel builds and urgent project quotations with a broader power-supply portfolio.</textarea>
+      </div>
+
+      <div class="field-with-ai">
+        <div class="field-label-row">
+          <label for="closing-copy">结尾问题（删空则不显示）</label>
+
+        </div>
+        <textarea id="closing-copy" rows="3"
+          placeholder="输入跟进问题或行动号召（清空则不显示）">Would a 15-minute call this week be convenient, or should I first send the shortlist in Excel for your engineering and procurement team to review internally?</textarea>
+      </div>
+
+      <details id="template-extra-settings" class="template-extra-settings" hidden>
+        <summary>更多设置 · 模板标题与补充内容</summary>
+        <p class="template-extra-hint">模板已提供默认内容，通常只需修改上方主题和正文。展开可调整标题、场景卡片和行动邀请；收起不会清空已填写内容。</p>
+        <div id="template-extra-fields"></div>
+      </details>
+
+      <div class="section-title product-section-title">
+        <span>02</span>
+        <h2>选择营销产品</h2>
+      </div>
+
+      <div class="product-filters">
+        <label for="product-category">产品分类
+          <select id="product-category"><option value="">全部产品</option></select>
+        </label>
+        <label class="product-image-filter">
+          <input id="product-image-only" type="checkbox" checked>
+          仅显示有图产品
+        </label>
+      </div>
+      <div class="product-search">
+        <label>搜索型号/系列
+          <input id="product-query" type="search" placeholder="例如 RSP-500, NDR, 48, HLG">
+        </label>
+        <button id="load-products" type="button">搜索</button>
+      </div>
+      <div id="catalog-meta" class="catalog-meta">正在读取产品数据...</div>
+      <div id="product-results" class="product-results" aria-live="polite"></div>
+      <button id="load-more-products" type="button" class="load-more-products" hidden>加载更多产品</button>
+
+      <div class="selected-heading-row">
+        <h3 class="mini-heading">已选择产品</h3>
+        <span class="selected-hint">可在下方直接修改单价（支持自定义报价）</span>
+      </div>
+      <div id="selected-products" class="selected-products"></div>
+    </section>
+
+    <section class="preview-panel" aria-label="邮件预览区">
+      <div class="preview-toolbar">
+        <div>
+          <p class="eyebrow">LIVE PREVIEW</p>
+          <h2>最终邮件展示</h2>
+          <span id="subject-preview"></span>
+        </div>
+        <div class="copy-actions">
+          <button id="copy-rich-email" type="button">复制图文邮件</button>
+          <button id="copy-html-source" type="button">复制HTML源码</button>
+          <button id="export-png" type="button">导出图片 PNG</button>
+          <button id="export-eml" type="button">导出 EML（内嵌图片）</button>
+        </div>
+      </div>
+      <div id="copy-status" class="copy-status">修改左侧内容后，右侧会自动更新。</div>
+      <div class="export-help">PNG：保留版式，插入邮箱正文使用；文字及按钮会变成图片，询价链接请另附。EML：内嵌图片并保留文字、链接，需邮箱支持导入，排版仍可能有差异。</div>
+      <div class="email-stage">
+        <iframe id="email-preview" title="邮件内容预览" sandbox="allow-same-origin" referrerpolicy="no-referrer" style="width:100%;min-height:1200px;border:0;"></iframe>
+      </div>
+    </section>
+  </main>
+
+
+<script src="./vendor/html-to-image.js"></script>
+<script type="module" src="./editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<div class="workbench" v-loading="loading">
+  <header class="page-header">
+    <div class="page-intro"><div class="eyebrow">客户开发 <span>/ CUSTOMER ACQUISITION</span></div><h1>不断积累新客户，让你的未来更具期待！</h1><p>从目标画像到首次沟通，让每一次开发都有据可循。</p></div>
+    <div class="header-actions"><el-tooltip v-if="state.auto &amp;&amp; state.auto.eligible" :content="state.auto.summary || '每晚 22:00 自动获客'" placement="bottom"><div class="auto-switch"><span>自动获客</span><el-switch v-model="autoOn" :loading="autoBusy" inline-prompt active-text="开" inactive-text="关" @change="toggleAuto"></el-switch></div></el-tooltip><el-tag type="info" effect="plain">{{ state.region || '账号业务区域' }}</el-tag><el-button :disabled="busy" @click="refresh"><i class="acq-icon acq-refresh" aria-hidden="true"></i>刷新统计表</el-button><el-button type="primary" :disabled="busy || !profile || !profile.is_enabled" @click="showTask"><i class="acq-icon acq-add" aria-hidden="true"></i>开始获客</el-button></div>
+  </header>
+  <el-alert v-if="error" :title="error" type="error" show-icon :closable="false"><el-button v-if="!state.models.length" size="small" @click="bootstrap">重试加载</el-button><el-button v-if="pollingError" size="small" @click="retryPoll">重新连接任务</el-button></el-alert>
+  <el-alert v-if="state.report_error" :title="state.report_error" type="warning" show-icon :closable="false"></el-alert>
+  <div class="metric-grid"><div v-for="(title,i) in ['候选企业','已完成分析','可首次营销']" :key="title" class="metric"><i class="acq-icon metric-icon" :class="['acq-stack','acq-target','acq-team'][i]" aria-hidden="true"></i><div class="metric-copy"><span>{{ title }}</span><small>{{ ['账号区域内的获客结果','逐条核对画像与官网证据','通过分析与客户归属确认'][i] }}</small></div><strong>{{ metrics[i] }}</strong></div></div>
+  <div class="flow" aria-label="获客流程"><span><b>01</b> 定义客户画像</span><i class="acq-icon acq-arrow" aria-hidden="true"></i><span><b>02</b> 多渠道发现客户</span><i class="acq-icon acq-arrow" aria-hidden="true"></i><span><b>03</b> 核实与分析</span><i class="acq-icon acq-arrow" aria-hidden="true"></i><span><b>04</b> 生成首次营销</span></div>
+  <div class="columns">
+    <aside class="panel profile-panel"><div class="panel-title"><h2>目标客户画像</h2><el-button link type="primary" :disabled="busy || !state.default_profile" @click="editProfile(true)"><i class="acq-icon acq-add" aria-hidden="true"></i>新建</el-button></div>
+      <el-select v-model="profileName" :disabled="busy" placeholder="选择客户画像"><el-option v-for="(value,name) in state.profiles" :key="name" :value="name" :label="name"></el-option></el-select>
+      <template v-if="profile"><div class="profile-state"><el-tag :type="profile.is_enabled ? 'success' : 'info'" size="small">{{ profile.is_enabled ? '已启用' : '已暂停' }}</el-tag><span>{{ profile.priority }}优先级 · {{ profile.daily_quota }} 家 / 日</span></div>
+        <div class="profile-group" v-for="key in ['industries','company_types','product_lines','applications','company_size','contact_roles']" :key="key"><h3>{{ state.titles[key] }}</h3><div class="chips"><el-tag v-for="code in (Array.isArray(profile[key]) ? profile[key] : [profile[key]])" :key="code" type="info" effect="plain">{{ label(key,code) }}</el-tag><span v-if="!profile[key]?.length" class="muted">不限</span></div></div>
+        <div class="profile-group"><h3>必要条件</h3><p v-for="item in profile.required_signals" :key="item" class="condition">{{ item }}</p></div>
+        <div class="profile-group"><h3>排除条件</h3><p v-for="item in profile.exclude_signals" :key="item" class="condition exclude">{{ item }}</p></div>
+        <el-button class="full" :disabled="busy" @click="editProfile()">编辑客户画像</el-button><p class="hint">目标地区与目标国家由你自由选择，可随时按市场调整。</p>
+      </template><el-empty v-else description="暂无客户画像"></el-empty>
+    </aside>
+    <section class="panel list-panel"><div class="panel-title"><h2>候选客户 <small>{{ filtered.length }} 家</small></h2><el-tag effect="plain" type="info" size="small" class="source-tag">后台核查孚盟</el-tag><el-button size="small" type="danger" plain :disabled="busy || !checkedIds.length" @click="removeCustomers"><i class="acq-icon acq-delete" aria-hidden="true"></i>批量删除 {{ checkedIds.length }}</el-button></div>
+      <div class="filters"><el-input v-model="query" clearable placeholder="搜索企业、国家或官网" aria-label="搜索企业、国家或官网"><template #prefix><i class="acq-icon acq-search" aria-hidden="true"></i></template></el-input><el-select v-model="starFilter"><el-option v-for="v in ['全部客户','仅看星标']" :key="v" :value="v"></el-option></el-select><el-select v-model="status"><el-option v-for="v in ['全部状态','待分析','已分析']" :key="v" :value="v"></el-option></el-select><el-select v-model="grade"><el-option v-for="v in ['全部判断','优先推荐','一般推荐','待核实','排除']" :key="v" :value="v"></el-option></el-select></div>
+      <el-table :data="visible" row-key="id" highlight-current-row :current-row-key="selected?.id" @current-change="choose" @selection-change="onSelectionChange" height="540"><template #empty><div class="acq-empty"><div class="empty-art empty-search" aria-hidden="true"><span></span><i class="acq-icon acq-search"></i></div><p>暂无符合条件的客户，请调整筛选或开始获客。</p></div></template>
+        <el-table-column type="selection" width="42"></el-table-column>
+        <el-table-column label="重点" width="68" align="center"><template #default="scope"><el-button link class="star-button" :class="{'is-starred':scope.row.starred}" :title="scope.row.starred ? '取消星标' : '加星标，标记重点客户'" :aria-label="scope.row.starred ? '取消星标' : '加星标'" :disabled="busy" @click.stop="toggleStar(scope.row)">{{ scope.row.starred ? '★' : '☆' }}</el-button></template></el-table-column>
+        <el-table-column label="企业 / 国家" min-width="185"><template #default="scope"><div class="company-name">{{ scope.row.name }}</div><div class="muted">{{ scope.row.country }} · {{ scope.row.customer_type || '待核实' }}</div></template></el-table-column>
+        <el-table-column label="匹配度" width="80"><template #default="scope"><strong :class="{'score':scope.row.analysis}">{{ scope.row.analysis ? scope.row.score : '—' }}</strong></template></el-table-column>
+        <el-table-column label="判断" width="118"><template #default="scope"><el-tag size="small" :type="duplicateExcluded(scope.row) || scope.row.analysis?.decision?.grade==='排除' ? 'danger' : scope.row.can_market ? 'success' : 'info'">{{ duplicateExcluded(scope.row) ? '孚盟重复·已排除' : (scope.row.analysis?.decision?.grade || '待分析') }}</el-tag></template></el-table-column>
+      </el-table><el-pagination v-model:current-page="page" :page-size="12" :total="filtered.length" layout="prev,pager,next" small hide-on-single-page></el-pagination>
+      <div class="list-note">来源页提供企业线索，匹配结论以官网证据为依据。</div>
+    </section>
+    <section class="panel detail-panel"><div class="panel-title"><h2>客户洞察</h2><div class="title-actions"><el-button v-if="selected &amp;&amp; analysis" link type="primary" @click="customerCardOpen=true">查看客户信息卡</el-button><el-button v-if="selected &amp;&amp; analysis" link type="danger" :disabled="busy" @click="removeCustomer">删除客户</el-button></div></div>
+      <template v-if="selected"><div class="customer-hero"><h2>{{ selected.name }}</h2><p>{{ selected.country }} · {{ selected.customer_type }} · {{ selected.size }}</p><div class="website">{{ selected.website }}</div><div class="muted">{{ selected.duplicate }} · {{ selected.owner }}</div></div>
+        <div class="detail-actions"><el-select v-model="model" :disabled="busy"><el-option v-for="v in state.models" :key="v" :value="v"></el-option></el-select><el-button type="primary" :disabled="busy" @click="start('analyze',{id:selected.id,model})">{{ analysis &amp;&amp; !selected.analysis_current ? '按新规则重新分析' : '分析客户' }}</el-button><el-button plain type="primary" @click="apolloCompanyOpen=true">Apollo 背调</el-button></div>
+        <div class="detail-scroll" ref="detailScroll">
+          <section v-if="analysis" class="apollo-panel" aria-label="Apollo 联系方式">
+            <div class="apollo-heading"><h3>Apollo 联系方式</h3>
+              <el-button v-if="!selected.apollo?.contacts" size="small" plain type="primary"
+                :disabled="busy || !apolloEligible" @click="researchApollo">查找联系人</el-button>
+            </div>
+            <template v-if="selected.apollo?.contacts">
+              <p v-if="!selected.apollo.contacts.length" class="muted">Apollo 暂无符合条件的联系人。</p>
+              <ul v-else class="apollo-contacts">
+                <li v-for="contact in selected.apollo.contacts" :key="contact.id">
+                  <div><strong>{{ contact.name }}</strong><small v-if="contact.title">{{ contact.title }}</small></div>
+                  <div v-if="contact.email" class="apollo-email"><span>{{ contact.email }}</span>
+                    <el-button link size="small" type="primary" @click="copyCustomerInfo(contact.email)">复制邮箱</el-button></div>
+                  <el-button v-else-if="contact.status==='available'" plain size="small" type="primary"
+                    :disabled="busy || !apolloEligible" @click="revealApolloEmail(contact)">获取工作邮箱</el-button>
+                  <small v-else>{{ contact.status==='pending' ? '结果待核对' : '未获取到同域名工作邮箱' }}</small>
+                </li>
+              </ul>
+            </template>
+            <p v-else class="muted">{{ !state.apollo_available ? 'Apollo 尚未配置，请联系管理员。' : !selected.website ? '客户缺少官网域名。' : !apolloEligible ? '客户匹配度须达到 ' + state.apollo_minimum_score + ' 分。' : '优先查找采购、供应链、工程岗位，按需获取工作邮箱。' }}</p>
+          </section>
+          <el-alert v-if="analysis &amp;&amp; !selected.analysis_current" title="历史结果的规则已更新，请重新分析。" type="warning" :closable="false"></el-alert>
+          <email-template-picker v-if="analysis" :model-value="selectedTemplate" :options="state.templates || []" :recommendation="templateRecommendation" :disabled="busy" @update:model-value="selectTemplate" @restore="restoreTemplate"></email-template-picker><customer-information-card v-if="analysis" :record="selected" :analysis="analysis" mode="marketing" :compact="true" @copy="copyCustomerInfo"></customer-information-card><template v-if="analysis"><div class="assessment"><span>{{ analysis.decision?.grade || '画像匹配度' }}</span><strong>{{ selected.score }} <small>/ 100</small></strong></div>
+            <div class="report-section"><h3>画像判断结论</h3><p>{{ analysis.fit }}</p></div>
+            <el-collapse><el-collapse-item title="逐条条件与官网依据" name="judgments"><div v-for="item in analysis.decision?.judgments" :key="item.id" class="judgment"><strong>{{ item.title || item.label || item.id }} · {{ item.status }}</strong><p>{{ text(item.reason || item.evidence || item) }}</p></div></el-collapse-item></el-collapse>
+            <div class="report-section"><h3>官网事实 · 已核对引用</h3><p v-for="(item,i) in analysis.facts" :key="i">{{ text(item) }}</p></div>
+            <el-collapse v-if="selected.website_collection"><el-collapse-item title="官网采集与搜索渠道"><p>本次官网资料 {{ selected.website_collection.context_characters }} 字符，读取情况与客户主体判断分别展示。</p><div v-for="(page,i) in selected.website_collection.pages" :key="i" class="report-section"><small>{{ page.url }}</small><p>{{ ({read:'读取成功',duplicate:'重复内容已合并',sparse:'有效正文不足',failed:'读取失败'})[page.status] || '待核对' }} · {{ ({static_html:'官网直接读取',deepseek_search:'DeepSeek 搜索正文',deepseek_fetch:'DeepSeek 网页读取'})[page.method] || '公开网页' }}<span v-if="page.reason"> · {{ page.reason }}</span></p></div><p v-for="(item,i) in selected.retrieval?.events || []" :key="'provider'+i">{{ ({serper:'Serper 搜索',deepseek_search:'DeepSeek 搜索',deepseek_fetch:'DeepSeek 网页读取'})[item.provider] || item.provider }} · {{ ({ok:'成功',cached:'复用近期公开资料',failed:'未成功，保留其他渠道资料'})[item.status] || item.status }}<span v-if="item.http_status"> · HTTP {{ item.http_status }}</span></p></el-collapse-item></el-collapse>
+            <div class="report-section"><h3>公开联系方式</h3><p>{{ selected.contact_details }}</p></div>
+            <div class="report-section inference"><h3>潜在需求 · 待确认</h3><p v-for="(item,i) in analysis.inferences" :key="i">{{ text(item) }}</p></div>
+            <div class="report-section"><h3>推荐沟通方案</h3><p>{{ analysis.strategy?.reason }}</p><p>本次所选模板：{{ state.templates?.find(item=>item.id===selectedTemplate)?.name || '请选择内置模板' }}</p><p>{{ selected.email_advice }}</p><div class="chips"><el-tag v-for="v in analysis.strategy?.models" :key="v" effect="plain">{{ v }}</el-tag></div></div>
+            <el-collapse><el-collapse-item title="发现来源与核实说明" name="sources"><p>{{ selected.discovery_source?.source_url || selected.discovery_source?.url || selected.url }}</p><p class="prewrap">{{ text(analysis.evidence) }}</p></el-collapse-item></el-collapse>
+          </template><el-empty v-else description="选择分析模型，开始核对官网证据。"></el-empty>
+        </div>
+        <div class="handoff"><el-button v-if="selected.verification" link type="primary" @click="verificationTarget=selected.id;verificationDialog=true">查看最近核实结果</el-button><el-button class="full" :loading="verificationBusy &amp;&amp; verificationTarget===selected.id" :disabled="busy || !analysis || !selected.analysis_current || analysis.decision?.grade==='排除'" @click="review">{{ verificationBusy &amp;&amp; verificationTarget===selected.id ? '正在核实客户资料与归属…' : selected.reviewed ? '已确认 · 重新核查归属' : selected.verification?.allowed===false ? '核实未通过 · 重新核实' : '确认资料与客户归属' }}</el-button><el-button link type="primary" :disabled="promptBusy" @click="openPrompt">查看提示词</el-button><el-button class="full" type="primary" :disabled="busy || !analysis || !state.email_available || !templateReady" @click="generateDraft">生成首次营销草稿</el-button><el-button v-if="draftKey" class="full" type="success" :disabled="busy" @click="openEmail">带入邮件生成器</el-button><small>{{ state.email_available ? '生成草稿后可在邮件生成器中修改；核实未通过项会作为提示列出。' : '当前账号未开放邮件生成器。' }}</small></div>
+      </template><div v-else class="acq-empty insight-empty">
+        <div class="empty-art empty-insight" aria-hidden="true"><span><b></b><b></b><b></b><b></b></span><i></i></div>
+        <h3>请选择候选客户</h3><p>选择候选客户后，查看客户洞察与营销建议。</p>
+      </div>
+    </section>
+  </div>
+  <footer><div><span v-if="job" class="running-dot"></span>{{ notice || '画像自由选地区与国家 · 后台核查客户归属' }} <el-button v-if="job" link type="primary" @click="taskDialog=true">查看任务</el-button></div><small :title="state.report_path">客户统计表：{{ state.report_path || '等待同步' }}</small></footer>
+  <el-dialog v-model="customerCardOpen" title="客户信息卡" top="5vh" width="min(1100px,96vw)" :close-on-click-modal="false"><customer-information-card v-if="selected" :record="selected" :analysis="analysis" mode="marketing" @copy="copyCustomerInfo"></customer-information-card><template #footer><el-button @click="customerCardOpen=false">关闭</el-button></template></el-dialog>
+  <el-dialog v-model="verificationDialog" title="客户资料与归属核实结果" width="min(780px,94vw)" :close-on-click-modal="false">
+    <div class="verification-progress" v-if="verificationBusy"><el-alert v-if="pollingError" :title="error" type="warning" :closable="false" show-icon></el-alert><el-progress :percentage="60" :indeterminate="true" :duration="2" :show-text="false"></el-progress><h3>正在核实客户资料与归属…</h3><p>{{ verificationCustomer?.name }}</p><p>{{ notice }}</p><p class="hint">正在读取孚盟全公司客户库；核实完成前不能生成草稿，请稍候。</p><el-button v-if="pollingError" type="warning" @click="retryPoll">重新连接核实任务</el-button></div>
+    <template v-else-if="verification"><p class="verification-customer">{{ verificationCustomer?.name }} <small>{{ verification.checked_at ? '核实时间：'+verification.checked_at : '' }}</small></p><el-alert :title="verification.summary" :type="verification.allowed ? 'success' : 'error'" :closable="false" show-icon></el-alert>
+      <el-table :data="verification.checks" class="verification-table"><el-table-column prop="label" label="核实项目" width="180"></el-table-column><el-table-column label="结果" width="90"><template #default="scope"><el-tag size="small" :type="scope.row.status==='passed'?'success':scope.row.status==='skipped'?'info':'danger'">{{ scope.row.status==='passed'?'通过':scope.row.status==='skipped'?'未执行':'未通过' }}</el-tag></template></el-table-column><el-table-column prop="message" label="结果说明" min-width="260"></el-table-column></el-table>
+      <p class="hint">{{ verification.allowed ? '核实通过仅表示本次检查允许继续首次营销，不代表已确认采购需求或绝对没有重复客户。' : '本次核实有未通过项；草稿仍可生成，请按结果说明在邮件生成器中核对修改后再发送。' }}</p>
+    </template><el-empty v-else description="尚未取得核实结果，请重新核实。"></el-empty>
+    <template #footer><el-button @click="verificationDialog=false">{{ verificationBusy ? '收起，后台继续核实' : '关闭' }}</el-button></template>
+  </el-dialog>
+  <el-dialog v-model="promptDialog" title="提示词模板 · 新客开发邮件生成" width="min(860px,94vw)" :close-on-click-modal="false">
+    <el-tabs><el-tab-pane label="邮件主模板">
+      <el-input v-model="promptText" type="textarea" :rows="16" :disabled="promptBusy"></el-input>
+      <p class="hint">占位符由系统生成时自动填入：{{ (promptMeta.placeholders||[]).map(item=>item.token+' '+item.description).join('；') }}</p>
+      <p class="hint">{{ promptMeta.customized ? '当前为自定义模板' + (promptMeta.updated_at ? '，保存于 '+promptMeta.updated_at : '') + '；恢复默认将删除自定义内容。' : '当前为系统默认模板，修改后点击“保存模板”生效，仅对本账号生效。' }}</p>
+      <el-alert v-if="promptError" :title="promptError" type="error" :closable="false" show-icon></el-alert>
+    </el-tab-pane></el-tabs>
+    <template #footer><el-button :disabled="promptBusy" @click="resetPrompt">恢复默认</el-button><el-button @click="promptDialog=false">关闭</el-button><el-button type="primary" :loading="promptBusy" @click="savePrompt">保存模板</el-button></template>
+  </el-dialog>
+  <el-dialog v-model="editor" :title="originalName === null ? '新建客户画像' : '编辑客户画像'" width="min(860px,94vw)" :close-on-click-modal="false" :close-on-press-escape="!loading" :show-close="!loading">
+    <el-form label-position="top" class="profile-form"><el-form-item label="画像名称" class="span-two"><el-input v-model="form.name" maxlength="80"></el-input></el-form-item>
+      <el-form-item v-for="(title,key) in state.titles" :key="key" :label="title"><el-select v-model="form[key]" :multiple="key!=='company_size'" filterable clearable collapse-tags collapse-tags-tooltip @change="key==='regions' &amp;&amp; onRegions()"><el-option v-for="pair in optionsFor(key)" :key="pair[0]" :value="pair[0]" :label="pair[1]"></el-option></el-select></el-form-item>
+      <div class="span-two hint">先选目标地区，目标国家只列出该地区的国家；两者都可以自由选择、随时调整。</div>
+      <el-form-item label="必要条件 · 每行一条"><el-input v-model="form.required_text" type="textarea" :rows="4"></el-input></el-form-item><el-form-item label="排除条件 · 每行一条"><el-input v-model="form.exclude_text" type="textarea" :rows="4"></el-input></el-form-item>
+      <el-form-item label="每日发现配额"><el-input-number v-model="form.daily_quota" :min="1"></el-input-number></el-form-item><el-form-item label="优先级"><el-select v-model="form.priority"><el-option v-for="v in ['高','中','低']" :key="v" :value="v"></el-option></el-select></el-form-item><el-form-item label="启用画像"><el-switch v-model="form.is_enabled"></el-switch></el-form-item>
+    </el-form><template #footer><el-button :disabled="loading" @click="editor=false">取消</el-button><el-button type="primary" :loading="loading" @click="saveProfile">保存画像</el-button></template>
+  </el-dialog>
+  <el-dialog v-model="apolloCompanyOpen" title="Apollo 背调" width="min(520px,94vw)">
+    <template v-if="selected">
+      <h2>{{ selected.name }}</h2><p class="website">{{ selected.website }}</p>
+      <template v-if="selected.apollo_company">
+        <p class="muted">Apollo · {{ selected.apollo_company.domain }} · {{ selected.apollo_company.checked_at }}</p>
+        <dl class="apollo-company-fields"><template v-for="(value,label) in selected.apollo_company.fields" :key="label">
+          <dt>{{ label }}</dt><dd>{{ value }}</dd>
+        </template></dl>
+        <p v-if="!Object.keys(selected.apollo_company.fields).length">Apollo 未返回可用的企业资料。</p>
+      </template>
+      <p v-else-if="!selected.website">该客户缺少官网域名，无法查询。</p>
+      <p v-else-if="!state.apollo_available">Apollo 企业查询尚未启用，请联系管理员检查服务版本和 API Key。</p>
+      <template v-else>
+        <p>按官网域名查询企业资料，可能消耗 Apollo 额度。结果将保存在当前客户记录中。</p>
+        <el-button type="primary" :loading="pendingAction==='apollo_company' || job?.action==='apollo_company'" :disabled="busy" @click="start('apollo_company',{id:selected.id})">查询企业资料</el-button>
+      </template>
+      <el-alert v-if="error" :title="error" type="error" :closable="false"></el-alert>
+    </template>
+  </el-dialog>
+  <el-dialog v-model="taskDialog" title="获客任务 · 多渠道搜索与预算" width="min(780px,94vw)" :close-on-click-modal="false">
+    <el-alert title="搜索和分析会产生用量；建议首次小批量验证。" type="info" show-icon :closable="false"></el-alert>
+    <el-form label-position="top" class="task-form"><el-form-item label="本批新增企业上限"><el-input-number v-model="settings.batch" :min="1" :max="20" :disabled="busy"></el-input-number></el-form-item><el-form-item label="搜索请求上限"><el-input-number v-model="settings.searches" :min="1" :max="8" :disabled="busy" @change="planTask"></el-input-number></el-form-item><el-form-item label="分析模型"><el-select v-model="settings.model" :disabled="busy"><el-option v-for="v in state.models" :key="v" :value="v"></el-option></el-select></el-form-item><el-form-item label="搜索词优化"><el-checkbox v-model="settings.ai_plan" :disabled="busy">AI 优化官网搜索词（额外 1 次请求）</el-checkbox></el-form-item></el-form>
+    <div class="task-plan"><h3>多渠道搜索计划</h3><div v-for="(item,i) in plan" :key="i"><strong>{{ i+1 }}. {{ item.gl }} · {{ state.channels?.[item.channel] || item.channel }} · 第 {{ item.page || 1 }} 页</strong><p>{{ item.q }}</p></div><p v-if="!plan.length" class="muted">暂无计划，点击下方按钮重试。</p></div>
+    <el-collapse><el-collapse-item title="渠道累计效果"><div v-for="(row,key) in state.channel_stats" :key="key" class="channel">{{ row.label }}：请求 {{ row.requests }} · 新增 {{ row.added }} · 重复 {{ row.duplicates }} · 读取失败 {{ row.read_failures }} · 推荐 {{ row.recommended }}</div></el-collapse-item></el-collapse>
+    <div v-if="logs.length" class="task-log"><div v-for="(line,i) in logs" :key="i">{{ line }}</div></div><p class="hint">来源页仅提供线索；官网补查也计入搜索预算。停止会等待当前请求结束。</p>
+    <el-alert v-if="error" :title="error" type="error" :closable="false"></el-alert>
+    <template #footer><el-button :disabled="busy" @click="planTask">刷新计划</el-button><el-button :disabled="busy" @click="resume">继续上次任务</el-button><el-button v-if="pollingError" type="warning" @click="retryPoll">重新连接任务</el-button><el-button v-if="job?.action==='discover'" type="warning" :disabled="loading" @click="stop">停止任务</el-button><el-button v-else type="primary" :disabled="busy || !profile?.is_enabled" @click="discover">执行搜索</el-button></template>
+  </el-dialog>
+</div>

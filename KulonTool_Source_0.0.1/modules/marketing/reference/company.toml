@@ -1,0 +1,101 @@
+# 人工维护的营销参考；依据用户 2026-10-30 提供的公司业务资料。
+# 只确认类别级参考。新增具体服务优势前须经业务负责人确认。
+# 2026-11-16 按用户确认的口径调整：技术支持、报价、交期信息、备货协调、售后协调升为可写；
+# 库存量/现货、最低价/折扣百分比、具体交期保证、定制能力仍不可承诺。
+version = "kulon-marketing-2026-11-16-v2"
+company = "KULON"
+positioning = "MEAN WELL authorized distributor serving overseas B2B customers with industrial power supply sales and procurement coordination."
+confirmed_values = ["Authorized MEAN WELL distribution channel", "Discuss power supply category selection against customer applications", "Technical support on category selection and application questions", "Coordinate procurement enquiries across MEAN WELL categories", "Provide competitive quotations against specific models and quantities", "Provide per-model lead-time information on request", "Stock planning and supply coordination against customer forecasts", "After-sales coordination on MEAN WELL quality and warranty matters"]
+unconfirmed_advantages = ["regional logistics", "customisation capability"]
+limitations = ["Category applications are references, not proof of exact model suitability.", "Verify models, ratings, certifications, ingress protection and compatibility in official documentation.", "Manufacturer R&D, manufacturing and certification capabilities are not KULON capabilities.", "Template showcase products and historical quotations do not prove current price, availability, customer fit or buying intent."]
+prohibited_promises = ["stock quantities or immediate availability claims", "lowest-price or specific discount-percentage claims", "specific delivery-date guarantees", "unverified certification, compatibility or suitability", "unverified technical specifications", "exclusive or territorial distribution rights", "after-sales guarantees beyond coordination", "unproven customer procurement intent"]
+body_principles = "Subject: reference the customer's verified business or project and one KULON/MEAN WELL value point; avoid generic greetings. Open intro with 1-2 sentences introducing KULON as an authorized MEAN WELL distributor, then verified customer business → a likely power need stated with confident professional recommendation → relevant MEAN WELL category → confirmed KULON value → one concise, low-friction invitation. Focus on one angle. Natural professional English B2B, about 90–140 words. Never force a category or model onto an unrelated business."
+
+[[categories]]
+id = "ac_dc"
+name = "AC/DC switching power supplies"
+applications = "Industrial equipment, automation control and electronic equipment"
+questions = "Power budget, efficiency and reliability requirements"
+keywords = ["ac/dc", "ac-dc", "switching power", "industrial equipment", "automation", "electronic equipment", "开关电源", "工业设备", "自动化", "电子设备"]
+templates = ["enclosed-power", "classic-brand"]
+
+[[categories]]
+id = "din_rail"
+name = "DIN rail power supplies"
+applications = "Industrial control cabinets, PLC and automation equipment"
+questions = "Mounting method, stability and available installation space"
+keywords = ["din rail", "din-rail", "control cabinet", "control panel", "switchgear", "plc", "schaltschrank", "导轨", "控制柜", "配电柜"]
+templates = ["din-rail-power"]
+
+[[categories]]
+id = "led"
+name = "LED drivers"
+applications = "Commercial, outdoor and intelligent lighting"
+questions = "Dimming method, environmental protection and efficiency needs"
+keywords = ["led", "lighting", "luminaire", "dimming", "beleuchtung", "照明", "灯具", "调光"]
+templates = ["outdoor-led-power", "indoor-led-power"]
+
+[[categories]]
+id = "dc_dc"
+name = "DC/DC converters"
+applications = "Industrial electronics, communication devices and embedded systems"
+questions = "Input voltage range and conversion efficiency requirements"
+keywords = ["dc/dc", "dc-dc", "embedded", "telecom", "communication equipment", "嵌入式", "通信设备", "工业电子"]
+templates = ["classic-brand"]
+
+[[categories]]
+id = "medical"
+name = "Medical power supplies"
+applications = "Medical instruments and diagnostic equipment"
+questions = "Device-specific safety standards, leakage current and reliability requirements; exact model compliance requires verification"
+keywords = ["medical", "diagnostic", "healthcare", "patient", "医疗", "诊断", "医学", "检测设备"]
+templates = ["medical-power"]
+
+[[categories]]
+id = "weatherproof"
+name = "Rainproof / waterproof power supplies"
+applications = "Outdoor equipment, LED signs and outdoor lighting"
+questions = "Actual environment and required ingress protection; rainproof is not equivalent to waterproof"
+keywords = ["outdoor", "signage", "rainproof", "waterproof", "户外", "标识", "防雨", "防水"]
+templates = ["rainproof-power", "led-signage-power"]
+
+[[categories]]
+id = "inverter"
+name = "Inverters"
+applications = "Mobile equipment, off-grid supplies and backup power"
+questions = "Output power, waveform and conversion efficiency needs"
+keywords = ["inverter", "off-grid", "off grid", "backup power", "mobile equipment", "逆变", "离网", "备用电源", "移动设备"]
+templates = ["inverter-power"]
+
+[[categories]]
+id = "knx"
+name = "KNX related power supplies"
+applications = "Building automation and intelligent buildings"
+questions = "System compatibility and installation requirements"
+keywords = ["knx", "building automation", "smart building", "楼宇自动化", "智能建筑"]
+templates = ["knx-power"]
+
+[[angles]]
+id = "manufacturer"
+keywords = ["manufactur", "oem", "生产", "制造"]
+focus = "Product integration, supply reliability requirements, model selection discussion and possible long-term procurement; do not assume an order exists."
+[[angles]]
+id = "automation"
+keywords = ["automation", "control cabinet", "plc", "自动化", "控制柜"]
+focus = "DIN rail and industrial switching power categories, control system power requirements."
+[[angles]]
+id = "lighting"
+keywords = ["lighting", "luminaire", "led", "照明", "灯具"]
+focus = "LED drivers, dimming, protection requirements and actual operating environment."
+[[angles]]
+id = "integrator"
+keywords = ["integrat", "project", "engineering", "集成", "工程"]
+focus = "Project suitability questions, multi-model procurement and power configuration discussion."
+[[angles]]
+id = "distributor"
+keywords = ["distribut", "wholesale", "trading", "分销", "经销", "贸易"]
+focus = "Product category coverage, enquiry cooperation and authorised procurement channel; no price or stock commitments."
+[[angles]]
+id = "medical"
+keywords = ["medical", "diagnostic", "医疗", "诊断"]
+focus = "Medical power categories and device-specific safety and technical requirements; no blanket compliance claims."

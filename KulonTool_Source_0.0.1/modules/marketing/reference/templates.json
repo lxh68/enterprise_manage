@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "source_sha256": "faeb5969a681de5b1b2ab29f4aa3bac4381db18ec24460aec46aace6ac5eeb53",
+  "templates": [
+    {
+      "id": "classic-brand",
+      "name": "通用商务·深蓝品牌",
+      "showcase_models": [
+        "LRS-100-12",
+        "HLG-100H-24A",
+        "EPS-120-15",
+        "XDR-120E-24"
+      ]
+    },
+    {
+      "id": "rainproof-power",
+      "name": "景观照明防雨电源应用",
+      "showcase_models": [
+        "ERP-200-12",
+        "ERP-350-12",
+        "ERPF-400-12"
+      ]
+    },
+    {
+      "id": "inverter-power",
+      "name": "户外取电：逆变器应用",
+      "showcase_models": [
+        "A301-100-F3",
+        "NTN-5K-124",
+        "NTS-1200-112",
+        "TN-1500-112A"
+      ]
+    },
+    {
+      "id": "knx-power",
+      "name": "建筑智能KNX产品",
+      "showcase_models": [
+        "KNX-20E-640",
+        "KSI-01U",
+        "KSR-01IP",
+        "KAA-4R4V-10S",
+        "KSC-01L",
+        "LCM-40KN"
+      ]
+    },
+    {
+      "id": "security-power",
+      "name": "安防电源（带充电功能）",
+      "showcase_models": [
+        "PSC-100A",
+        "DRC-100A",
+        "LAD-120A",
+        "AD-155A",
+        "ADD-155A",
+        "DRS-240-12"
+      ]
+    },
+    {
+      "id": "led-signage-power",
+      "name": "LED标识电源",
+      "showcase_models": [
+        "APC-16-350",
+        "LPC-100-1050",
+        "LRS-100-12",
+        "XLG-100-12"
+      ]
+    },
+    {
+      "id": "grow-light-power",
+      "name": "LED植物生长照明电源",
+      "showcase_models": [
+        "HLG-100H-24A",
+        "ELG-100-12A",
+        "HVG-100-15"
+      ]
+    },
+    {
+      "id": "display-power",
+      "name": "LED显示屏电源",
+      "showcase_models": [
+        "UDP-200-4.2",
+        "UHP-200-4.2",
+        "HSP-200-4.2"
+      ]
+    },
+    {
+      "id": "pcb-power",
+      "name": "PCB板型·灵活集成",
+      "showcase_models": [
+        "IRM-01-12",
+        "NSD05-12S12",
+        "MPM-05-12"
+      ]
+    },
+    {
+      "id": "indoor-led-power",
+      "name": "LED室内·调光照明",
+      "showcase_models": [
+        "LDC-35",
+        "XLN-25-12",
+        "XLC-25-12"
+      ]
+    },
+    {
+      "id": "high-bay-power",
+      "name": "圆形工矿灯应用",
+      "showcase_models": [
+        "XBG-100",
+        "HBG-100-24",
+        "HBG-100P-36"
+      ]
+    },
+    {
+      "id": "outdoor-led-power",
+      "name": "LED户外·防护驱动",
+      "showcase_models": [
+        "HLG-100H-24A",
+        "ELG-100-12A",
+        "XLG-100-12"
+      ]
+    },
+    {
+      "id": "enclosed-power",
+      "name": "机壳电源·工业供电",
+      "showcase_models": [
+        "LRS-100-12",
+        "NSP-100-12",
+        "RSP-100-12"
+      ]
+    },
+    {
+      "id": "charger-power",
+      "name": "充电器·智能充电",
+      "showcase_models": [
+        "NPB-120-12",
+        "NPP-1200-12",
+        "ENC-120-12"
+      ]
+    },
+    {
+      "id": "adaptor-power",
+      "name": "适配器/外置电源·清新绿色",
+      "showcase_models": [
+        "GST120A12",
+        "OWA-120-12",
+        "GSM120A12-R7B"
+      ]
+    },
+    {
+      "id": "din-rail-power",
+      "name": "导轨电源·工业绿色",
+      "showcase_models": [
+        "NDR-120-12",
+        "XDR-120E-24",
+        "HDR-100-12",
+        "SDR-120-12",
+        "TDR-240-24"
+      ]
+    },
+    {
+      "id": "medical-power",
+      "name": "医疗电源·清新绿色",
+      "showcase_models": [
+        "RPS-120-12",
+        "MSP-100-12",
+        "GSM120A12-R7B"
+      ]
+    }
+  ]
+}

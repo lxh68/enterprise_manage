@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "runtime_network": false,
+  "packages": [
+    {
+      "name": "vue",
+      "version": "3.5.44",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/vue/-/vue-3.5.44.tgz",
+      "integrity": "sha512-dvvmaOCG7lAMkJTPqPwWeGMsPS6DIsFsfZDUgBp9V6mHf9b3+/wyVwYR4Es+WV6uJC0FKRxp81Obcq0ZwUcGFQ==",
+      "files": [
+        {
+          "file": "vue.runtime.global.prod.js",
+          "sha256": "d4ce95b94ad5808c55c26a1de57098bd7aa5fc07c31cc2ceb517b24a80633a13"
+        },
+        {
+          "file": "vue.LICENSE",
+          "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+        }
+      ]
+    },
+    {
+      "name": "element-plus",
+      "version": "2.14.7",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/element-plus/-/element-plus-2.14.7.tgz",
+      "integrity": "sha512-lrG7pZyCS+mpCNVpzxxyu5r35+T6V0hzkAeIwn7HA6to772XSTHKuYCZG51OfzlqaxGbNegLxs650zAF1j43gA==",
+      "files": [
+        {
+          "file": "element-plus.min.js",
+          "sha256": "7f38e2550c046e823d84ed16c2a70caaca6d7e7071b060c96526766d46d56ab1"
+        },
+        {
+          "file": "element-plus.css",
+          "sha256": "d78229097f1ec25311afa285e86aa5af6e768d541a65dd0c6d4c7ac0831b02f0"
+        },
+        {
+          "file": "element-plus.zh-cn.js",
+          "sha256": "7909a2cfe5b826f0686a7abb4845fe8c9e0bf3d31b90a9a00f0d3052b5c217e6"
+        },
+        {
+          "file": "element-plus.LICENSE",
+          "sha256": "0790118bb4d66681db1d63181f72ef68e632d632f6db0373ef87cf328561af27"
+        }
+      ]
+    }
+  ]
+}

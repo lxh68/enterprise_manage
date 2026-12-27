@@ -1,0 +1,1 @@
+import{S as r}from"./ShippingWorkbench-ByVUs1wR.js";import{d as o,P as t,c as e}from"./index-jV6PPBDw.js";import"./shipmentTypes-DaqFHwY2.js";import"./el-table-8HZ3JuD5.js";import"./el-dialog-BuRpioiR.js";/* empty css                        */const k=o({__name:"TrackingView",setup(p){return(i,n)=>(e(),t(r,{tracking:""}))}});export{k as default};

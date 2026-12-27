@@ -1,0 +1,1 @@
+const s={company_arranged:"我方安排运输",customer_pickup:"客户自提"},t={...s,pending:"待确认"},a={forwarder:"物流专员叫货代提货",customer_pickup:"客户叫货代提货",warehouse:"杭州仓库直发",supplier:"供应商直发"},r={transit:"运输中",transfer:"中转仓签收",customer_signed:"客户签收",recipient_signed:"指定收件人签收",exception:"运输异常"};function n(e){return e==="部分收货"?"部分运单已签收":e}export{s as a,n as d,a as l,t as m,r as s};

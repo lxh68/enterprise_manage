@@ -1,0 +1,78 @@
+/* The order queue stays visible while the selected waybill is read. */
+.tracking-mode {
+  --ink:#192b38; --muted:#586c78; --line:#dce5e6; --brand:#08785b;
+  color:var(--ink); background:#f4f7f7; padding:clamp(12px,2vw,32px);
+  font:14px/1.55 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;
+  max-width:1660px; margin:auto; box-sizing:border-box;
+}
+.tracking-mode h1,.tracking-mode h2,.tracking-mode h3,.tracking-mode h4,.tracking-mode p {margin:0}
+.tracking-mode button,.tracking-mode input,.tracking-mode select {font:inherit}
+.tracking-mode button,.tracking-mode summary {cursor:pointer}
+.tracking-mode button:disabled {cursor:default;opacity:.6}
+.tracking-mode :focus-visible {outline:2px solid var(--brand);outline-offset:2px}
+.tracking-title,.tracking-title h1,.tracking-title form,.bill-heading,.lookup-controls,.summary-heading,.timeline-heading {
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.tracking-title,.bill-heading,.timeline-heading {justify-content:space-between}
+.tracking-title {margin-bottom:18px}
+.tracking-title h1 {font-size:24px;letter-spacing:.02em}
+.tracking-title h1 span {width:38px;height:38px;border-radius:10px;color:var(--brand);background:#dcf2e9;font-size:22px}
+.tracking-title form {flex-wrap:nowrap;max-width:100%}
+.tracking-title .el-input {width:clamp(170px,21vw,320px)}
+.tracking-mode .columns {display:grid;grid-template-columns:minmax(210px,24%) minmax(0,1fr);gap:16px;align-items:start}
+.tracking-mode aside,.tracking-summary,.route-card {
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+}
+.tracking-mode aside {padding:14px;position:sticky;top:12px;max-height:76vh;overflow:auto}
+.queue-label,.timeline-heading h4 {font-size:15px;font-weight:700}
+.tracking-mode .order-list {display:grid;gap:7px;margin-top:12px}
+.tracking-mode .order {
+  display:grid;gap:4px;width:100%;padding:12px 14px;text-align:left;color:var(--ink);
+  border:1px solid transparent;border-radius:8px;background:#f6f8f8;overflow-wrap:anywhere;
+}
+.tracking-mode .order.active {border-color:#79b59c;background:#eaf6f0;box-shadow:inset 3px 0 var(--brand)}
+.tracking-mode .order strong,.bill-heading h3 {font-family:Consolas,'Microsoft YaHei UI',sans-serif}
+.tracking-mode .order strong {font-size:16px}
+.queue-status {color:#346450}
+.tracking-mode main {display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.tracking-summary,.route-card {padding:clamp(14px,2vw,24px)}
+.summary-heading h2 {font-size:21px}
+.summary-heading span,.field-label,.tracking-mode dt,.timeline-heading small,.timeline small,.timeline time {color:var(--muted)}
+.trip-meta {display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px;margin:14px 0 10px}
+.trip-meta dt,.field-label {font-size:12px}
+.trip-meta dd {margin:3px 0 0}
+.shipment-notes,.manual-update {border-top:1px solid var(--line);padding-top:10px;color:var(--muted)}
+.tracking-mode summary {width:fit-content;color:var(--brand);font-size:13px}
+.shipment-notes p {margin-top:5px}
+.bill-switcher {display:flex;flex-wrap:wrap;gap:6px}
+.bill-switcher button,.tracking-mode nav button,.tracking-mode select,.tracking-mode fieldset input {
+  border:1px solid #c8d5d6;border-radius:6px;background:#fff;color:var(--ink);padding:6px 10px;max-width:100%;box-sizing:border-box;
+}
+.bill-switcher button[aria-pressed=true] {color:var(--brand);background:#eaf6f0;border-color:#79b59c}
+.bill-heading h3 {font-size:21px}
+.lookup-controls {align-items:end;gap:8px}
+.site-picker,.manual-update label {display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.tracking-mode .tracking-lookup,.tracking-mode .primary {
+  min-height:35px;border:0;border-radius:6px;padding:7px 13px;background:var(--brand);color:#fff;font-weight:600;
+}
+.timeline-heading {border-top:1px solid var(--line);margin:18px 0 10px;padding-top:14px}
+.timeline {list-style:none;padding:0;margin:0}
+.timeline li {position:relative;display:grid;grid-template-columns:minmax(120px,155px) minmax(0,1fr);gap:10px;padding:6px 0 20px 24px}
+.timeline li::before {content:'';position:absolute;left:5px;top:14px;bottom:-13px;width:2px;background:var(--line)}
+.timeline li:last-child::before {display:none}
+.timeline li::after {content:'';position:absolute;left:1px;top:12px;width:10px;height:10px;border-radius:50%;background:#aabbbc}
+.timeline li.latest::after {background:var(--brand);box-shadow:0 0 0 4px #e1f3ea}
+.timeline li.latest strong {color:var(--brand)}
+.timeline li.exception strong {color:#a44232}
+.timeline time {font-size:13px;font-variant-numeric:tabular-nums}
+.timeline p {margin:3px 0}
+.manual-update fieldset {border:0;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+.tracking-mode .list-empty,.tracking-mode .no-order {color:var(--muted);padding:12px}
+.tracking-mode nav {display:flex;gap:8px;margin-top:10px}
+.tracking-mode .error {color:#9c3727;background:#fff0ed;padding:8px 12px;margin-bottom:12px}
+@media(max-width:740px){
+  .tracking-mode .columns {grid-template-columns:minmax(0,1fr)}
+  .tracking-mode aside {position:static;max-height:200px}
+  .tracking-mode .order-list {grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  .timeline li {grid-template-columns:1fr;gap:1px}
+}

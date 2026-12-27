@@ -1,0 +1,44 @@
+/* Host-selected theme; no separate employee preference storage. The email itself keeps its own colors. */
+.email-stage { overscroll-behavior: contain; overflow-anchor: none; }
+#email-preview { width: 720px !important; min-height: 0 !important; display: block; overflow: hidden; }
+#selected-products, .preview-panel { overflow-anchor: none; }
+.product-image-placeholder { width: 74px; min-height: 62px; display: flex; align-items: center; justify-content: center; background: #edf2f4; color: #687982; font-size: 11px; text-align: center; }
+.product-card > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+.selected-item textarea[data-description] { width: 100%; min-height: 62px; box-sizing: border-box; }
+body.host-dark { color-scheme: dark; color: #e5e7eb; background: #181b22; }
+.host-dark .editor-panel, .host-dark .preview-panel { color: #e5e7eb; background: #222733; }
+.host-dark input, .host-dark textarea, .host-dark select { color: #e5e7eb; background: #171c25; border-color: #505867; }
+.host-dark label, .host-dark h2, .host-dark h3, .host-dark strong { color: #e5e7eb; }
+.host-dark .template-picker, .host-dark .product-card, .host-dark .selected-item { background: #293240; border-color: #505867; }
+.host-dark .catalog-meta, .host-dark .copy-status, .host-dark .export-help { color: #c3cad5; background: #222733; }
+.host-dark .email-stage { background: #181b22; }
+/* Keep optional template controls available without crowding the main copy. */
+.template-extra-settings {
+  margin: 20px 0;
+  border: 1px solid #cbded8;
+  border-radius: 10px;
+  background: #f7faf9;
+  padding: 14px 16px;
+}
+.template-extra-settings summary {
+  color: #0b6650;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.template-extra-settings summary:focus-visible {
+  outline: 2px solid #158566;
+  outline-offset: 4px;
+}
+.template-extra-hint {
+  color: #61766e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.host-dark .template-extra-settings {
+  background: #20332f;
+  border-color: #49635a;
+}
+.host-dark .template-extra-settings summary { color: #9de3c6; }
+.host-dark .template-extra-hint { color: #b1c8bf; }
+[hidden] { display: none !important; }

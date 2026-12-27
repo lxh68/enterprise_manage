@@ -1,0 +1,96 @@
+# Runtime data, credentials and local configuration are never source control inputs.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+**/*.json
+**/*.json.*
+**/*.lock
+**/*.tmp
+**/*.log
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/venv/
+**/build/
+**/dist/
+**/node_modules/
+**/release/
+# Release automation source is not a generated delivery directory.
+!tools/release/
+!tools/release/*.py
+!tools/release/README.md
+**/Data/
+**/Files/
+*.exe
+*.zip
+*.pdf
+*.docx
+*.xlsx
+# Company-owned application resources: explicit allowlist only.
+KulonTool_Source_0.0.1/assets/*
+!KulonTool_Source_0.0.1/assets/icon_logo/
+KulonTool_Source_0.0.1/assets/icon_logo/*
+!KulonTool_Source_0.0.1/assets/icon_logo/bgc_logo.png
+!KulonTool_Source_0.0.1/assets/icon_logo/Logo.ico
+!KulonTool_Source_0.0.1/assets/icon_logo/Logo.png
+!KulonTool_Source_0.0.1/assets/bulletin/
+KulonTool_Source_0.0.1/assets/bulletin/*
+!KulonTool_Source_0.0.1/assets/bulletin/kulon_red_gold.png
+!KulonTool_Source_0.0.1/data/
+KulonTool_Source_0.0.1/data/*
+!KulonTool_Source_0.0.1/data/inventronics_pdf_mapping.json
+!KulonTool_Source_0.0.1/data/ltech_pdf_mapping.json
+!KulonTool_Source_0.0.1/data/model_index.json
+!KulonTool_Source_0.0.1/data/model_index_inventronics.json
+!KulonTool_Source_0.0.1/data/model_index_ltech.json
+!KulonTool_Source_0.0.1/data/model_index_mornsun.json
+!KulonTool_Source_0.0.1/data/products_backen.json
+KulonTool_Source_0.0.1/templates/*
+!KulonTool_Source_0.0.1/templates/CI & PL Template.docx
+!KulonTool_Source_0.0.1/templates/PI Template.docx
+!KulonTool_Source_0.0.1/templates/Quote from Kulon(Simple).docx
+!KulonTool_Source_0.0.1/templates/Quote from Kulon.docx
+KulonTool_Source_0.0.1/themes/*
+!KulonTool_Source_0.0.1/themes/kulon.json
+KulonTool_Source_0.0.1/tools/removed_products_*.txt
+docs/handover-audit/stage2-workspace/
+docs/handover-audit/stage2-evidence/
+docs/handover-audit/stage3-workspace/
+docs/handover-audit/stage3-evidence/
+KulonTool_Source_0.0.1/runtime/
+!KulonTool_Source_0.0.1/service_resources/email/catalog.json
+!KulonTool_Source_0.0.1/service_resources/email/signatures.json
+
+# Local verification and dependency copies; the maintained app source is
+# KulonTool_Source_0.0.1, not these workspace snapshots.
+/.tmp_cipl_qa/
+/.tmp_test_deps/
+/.workbuddy/
+/KulonTool_Source_0.0.2/
+/docs/handover-audit/local-import-fix-20261023/
+/docs/handover-audit/63-邮件生成器接入KULON工具执行方案.md
+/docs/handover-audit/64-现代桌面UI分层改造方案-GPT评估稿.md
+/docs/handover-audit/stage3-tests/diagnose_account_storage.py
+/诊断账号存储.cmd
+
+!KulonTool_Source_0.0.1/assets/bulletin/kulon_order_share.png
+
+# Reviewed procurement frontend source, lockfile and built offline assets.
+!KulonTool_Source_0.0.1/modules/procurement/frontend/package.json
+!KulonTool_Source_0.0.1/modules/procurement/frontend/package-lock.json
+!KulonTool_Source_0.0.1/modules/procurement/frontend/tsconfig.json
+!KulonTool_Source_0.0.1/modules/procurement/web/dist/
+!KulonTool_Source_0.0.1/modules/procurement/web/dist/**
+
+!KulonTool_Source_0.0.1/modules/logistics/frontend/package.json
+!KulonTool_Source_0.0.1/modules/logistics/frontend/package-lock.json
+!KulonTool_Source_0.0.1/modules/logistics/frontend/tsconfig.json
+!KulonTool_Source_0.0.1/modules/logistics/web/dist/
+!KulonTool_Source_0.0.1/modules/logistics/web/dist/**
+!KulonTool_Source_0.0.1/assets/iconfont/
+KulonTool_Source_0.0.1/assets/iconfont/*
+!KulonTool_Source_0.0.1/assets/iconfont/iconfont.ttf
+!KulonTool_Source_0.0.1/assets/iconfont/LICENSE

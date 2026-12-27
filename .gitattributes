@@ -1,0 +1,20 @@
+* text=auto
+*.py text
+*.ps1 text
+*.md text
+*.spec text
+*.txt text
+KulonTool_Source_0.0.1/deployment/** text eol=lf
+# Keep delivered resources byte-for-byte identical across Windows checkouts.
+KulonTool_Source_0.0.1/data/** -text
+KulonTool_Source_0.0.1/themes/** -text
+KulonTool_Source_0.0.1/templates/** -text
+KulonTool_Source_0.0.1/assets/** -text
+# Preserve imported email-kernel provenance hashes across platforms.
+KulonTool_Source_0.0.1/modules/email/vendor/core/*.js -text whitespace=cr-at-eol,-blank-at-eof
+# Frozen layout assets retain their recorded provenance bytes.
+KulonTool_Source_0.0.1/modules/email/web/index.html -text whitespace=cr-at-eol,-blank-at-eof
+KulonTool_Source_0.0.1/modules/email/web/editor.css -text whitespace=cr-at-eol,-blank-at-eof
+KulonTool_Source_0.0.1/modules/email/web/vendor/* -text whitespace=cr-at-eol,-blank-at-eof
+# Pinned private-development web vendor files must keep their manifest SHA256 bytes.
+KulonTool_Source_0.0.1/modules/private_development/web/vendor/* -text whitespace=cr-at-eol,-blank-at-eof

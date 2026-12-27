@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KULON TOOL · 工作统计</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">K</span><div><strong>KULON TOOL</strong><small>工作统计中心</small></div></div>
+    <div class="account"><span id="identity">内网 · 未登录</span><button id="logout" hidden>退出</button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">WORK ANALYTICS / 01</p>
+      <h1>工作数据看板</h1>
+      <p>按业务模块查看工作成果、操作记录和趋势。登录后，数据范围由 KULON TOOL 账号权限决定。</p>
+    </section>
+    <section id="login-panel" class="panel login">
+      <div><h2>登录统计中心</h2><p>使用现有 KULON TOOL 账号登录。</p></div>
+      <form id="login" method="post" action="/session/login">
+        <label>账号<input name="username" autocomplete="username" required maxlength="64"></label>
+        <label>密码<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+        <button class="primary">登录</button>
+      </form>
+      <p id="login-error" role="alert" class="error"></p>
+    </section>
+    <section id="workspace" hidden>
+      <form id="filters" class="panel filters">
+        <label>开始日期<input type="date" name="start_date"></label>
+        <label>结束日期<input type="date" name="end_date"></label>
+        <label>数据来源<select name="source_type"><option value="">全部来源</option><option value="realtime">服务端采集</option><option value="client_report">客户端上报</option><option value="backfill">历史回填</option></select></label>
+        <label class="check"><input type="checkbox" name="include_unknown_date" checked>包含日期不明</label>
+        <button class="primary">应用筛选</button>
+      </form>
+      <nav id="tabs" aria-label="工作统计视图"></nav>
+      <section class="panel result" aria-live="polite">
+        <div class="section-head"><div><h2 id="view-title"></h2><p id="view-description"></p></div><button id="refresh" type="button">刷新</button></div>
+        <form id="options"></form>
+        <p id="status" role="status"></p>
+        <div id="content"></div>
+        <div id="pagination" hidden><button id="previous">上一页</button><span id="page-label"></span><button id="next">下一页</button></div>
+        <details id="raw-panel" hidden><summary>查看实际请求与 JSON 响应</summary><p id="request-url" class="code"></p><pre id="raw"></pre></details>
+      </section>
+    </section>
+    <section class="panel catalogue">
+      <h2>统计接口目录</h2>
+      <p>覆盖全部 8 个工作统计查询接口。点击接口可打开对应视图。</p>
+      <div id="catalogue"></div>
+      <details><summary>统计写入与维护接口</summary>
+        <p>以下 RPC 通过 <code>POST /v1/call</code> 调用。此页面仅展示接口用途。</p>
+        <dl><dt>analytics.report</dt><dd>客户端提交工作事件</dd><dt>analytics.backfill</dt><dd>管理员触发历史回填</dd><dt>analytics.recompute</dt><dd>管理员重算统计</dd><dt>analytics.whatsapp_summary</dt><dd>管理员写入 WhatsApp 汇总</dd></dl>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

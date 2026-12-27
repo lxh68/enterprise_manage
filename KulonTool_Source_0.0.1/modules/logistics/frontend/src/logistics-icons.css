@@ -1,0 +1,41 @@
+@font-face {
+  font-family: 'Kulon Remix Icon';
+  src: url('../../../../assets/iconfont/iconfont.ttf') format('truetype');
+  font-display: block;
+}
+
+.logistics-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Kulon Remix Icon', sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+}
+.logistics-icon.icon-truck::before { content: '\f231'; }
+.logistics-icon.icon-inquiry::before { content: '\ecef'; }
+.logistics-icon.icon-tag::before { content: '\f025'; }
+.logistics-icon.icon-task::before { content: '\f1e8'; }
+.logistics-icon.icon-confirm::before { content: '\f261'; }
+.logistics-icon.icon-complete::before { content: '\eb81'; }
+.logistics-icon.icon-history::before { content: '\ee17'; }
+.logistics-icon.icon-search::before { content: '\f0d1'; }
+.logistics-icon.icon-reset::before { content: '\f064'; }
+.logistics-icon.icon-add::before { content: '\f4b1'; }
+.logistics-icon.icon-calendar::before { content: '\eb27'; }
+.logistics-icon.icon-empty::before { content: '\f3a8'; }
+
+.logistics-icon.icon-document::before { content: '\ed0f'; }
+.logistics-icon.icon-box::before { content: '\f2f5'; }
+.logistics-icon.icon-time::before { content: '\f20f'; }
+.logistics-icon.icon-upload::before { content: '\f24a'; }
+.logistics-icon.icon-info::before { content: '\ee59'; }
+.logistics-icon.icon-image::before { content: '\ee4b'; }
+.logistics-icon.icon-attachment::before { content: '\ea86'; }
+.logistics-icon.icon-delete::before { content: '\ec2a'; }
+.logistics-icon.icon-warning::before { content: '\eca1'; }
+.logistics-icon.icon-pin::before { content: '\ef14'; }
+.logistics-icon.icon-user::before { content: '\f264'; }

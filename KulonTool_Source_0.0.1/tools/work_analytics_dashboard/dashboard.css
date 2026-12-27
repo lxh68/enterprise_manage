@@ -1,0 +1,20 @@
+:root{color-scheme:light;--ink:#19233a;--muted:#54627a;--line:#dce4ef;--bg:#f3f6fb;--blue:#1e51b8;--dark:#132443;--white:#fff;font:15px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}
+.top{background:var(--dark);color:#fff;padding:14px max(24px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand,.account{display:flex;align-items:center;gap:12px}.brand small{display:block;color:#bdccea;font-size:.78rem}.logo{display:grid;place-items:center;border:1px solid #7f9edb;background:#315391;width:39px;height:39px;border-radius:9px;font-size:1.32rem;font-weight:800}
+main{width:min(1180px,calc(100% - 40px));margin:34px auto 65px}.intro{margin:0 0 25px}.intro p,.panel p{color:var(--muted);margin:.4em 0}.intro .eyebrow{color:var(--blue);font-size:.73rem;font-weight:800;letter-spacing:.17em}
+h1{font-size:clamp(1.8rem,4vw,2.55rem);letter-spacing:-.025em;margin:.15em 0}h2{font-size:1.2rem;margin:0}h3{margin:0 0 10px;font-size:1.04rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px #1d3e6710}
+.login form,.filters,#options{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.login form{margin-top:12px}.login label{min-width:min(215px,100%)}
+label{display:grid;gap:5px;color:var(--muted);font-size:.85rem;font-weight:650}.check{display:flex;align-items:center;align-self:center;gap:7px}.check input{min-height:0}
+input,select,button{font:inherit;border:1px solid #becce0;border-radius:7px;padding:7px 12px;background:white;color:var(--ink);min-height:37px}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--blue);color:var(--blue)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8db5ff;outline-offset:2px}
+.primary,nav button[aria-current="page"]{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#153c8b;color:white}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}nav button{font-size:.88rem}.section-head{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.error,#status.error{color:#a22727}.kpis,.modules{display:grid;gap:11px;margin:14px 0}.kpis{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.modules{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#f7f9fd;border:1px solid var(--line);border-radius:9px;padding:12px 14px}.card strong{font-size:1.55rem;color:var(--blue)}.card button{min-height:30px;padding:3px 8px;font-size:.79rem;margin-top:10px}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:0;font-size:.84rem}dt{color:var(--muted);overflow-wrap:anywhere}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.scroll{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:.88rem}td,th{padding:8px 11px;border-bottom:1px solid var(--line)}th{background:#f1f5fb;color:var(--muted)}td button{min-height:28px;padding:3px 7px;font-size:.8rem}
+progress{width:min(160px,24vw);height:12px;accent-color:var(--blue);margin-right:8px}
+#pagination{display:flex;gap:12px;align-items:center;margin:14px 0}details{margin-top:12px}summary{cursor:pointer;color:var(--blue);font-weight:700}pre,.code,code{font-family:Consolas,monospace;overflow-wrap:anywhere}pre{overflow:auto;max-height:450px;background:#f0f4fa;padding:12px;border-radius:7px;font-size:.78rem}
+#catalogue{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:7px;margin-top:10px}.endpoint{text-align:left;font-size:.82rem}.endpoint code{display:block;color:var(--muted);white-space:normal}.catalogue dl{grid-template-columns:auto 1fr;margin-top:8px}.catalogue dd{text-align:left}
+@media(max-width:600px){main{width:calc(100% - 24px);margin-top:20px}.panel{padding:14px}.top{padding:10px 13px}.account{font-size:.82rem}.filters label{min-width:120px}.modules{grid-template-columns:1fr}}
